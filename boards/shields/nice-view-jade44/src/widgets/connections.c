@@ -1,7 +1,7 @@
 #include <zephyr/kernel.h>
 
 #include <util.h>
-#include <connections.h>
+#include <widgets/connections.h>
 
 LV_IMAGE_DECLARE(frown);
 LV_IMAGE_DECLARE(smile);
