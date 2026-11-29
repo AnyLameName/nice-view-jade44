@@ -72,7 +72,7 @@ ZMK_SUBSCRIPTION(battery_widget, zmk_battery_state_changed);
 
 /* CONNECTIONS WIDGET */
 
-static void connection_status_update_db(struct conn_state new_conn_state) {
+static void connection_status_update_cb(struct conn_state new_conn_state) {
     screen_widget->state.connections = new_conn_state;
 
     draw_connections(screen_widget->main_canvas, &screen_widget->state.connections);
