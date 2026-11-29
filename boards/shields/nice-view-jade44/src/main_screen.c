@@ -40,7 +40,7 @@ static void draw_background(lv_obj_t *screen_obj) {
  *   state_func: A function we define that zmk will call. It takes a zmk_event_t and returns an instance of state_type.
  *
  * ZMK_SUBSCRIPTION(listener, ev_type)
- *   listener: Again a prefix.
+ *   listener: Again a prefix. Pretty sure it needs to match the one you sed for the _LISTENER call.
  *   ev_type: Finally we get to "what event are we listening for?". Needs a ZMK_EVENT_DECLARE(ev_type) somewhere in zmk.
  *
  * So with these two together, zmk will watch for when ev_type is fired, and it will call state_func,
@@ -82,10 +82,10 @@ ZMK_DISPLAY_WIDGET_LISTENER(conn_widget, struct conn_state,
                             connection_status_update_cb, conn_get_state)
 
 #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-ZMK_SUBSCRIPTION(widget_conn_status, zmk_usb_conn_state_changed);
+ZMK_SUBSCRIPTION(conn_widget, zmk_usb_conn_state_changed);
 #endif
 #if defined(CONFIG_ZMK_BLE)
-ZMK_SUBSCRIPTION(widget_conn_status, zmk_ble_active_profile_changed);
+ZMK_SUBSCRIPTION(conn_widget, zmk_ble_active_profile_changed);
 #endif
 
 // Set up the canvases and buffers, initialize all widgets
