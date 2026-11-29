@@ -79,7 +79,7 @@ static void connection_status_update_db(struct conn_state new_conn_state) {
 }
 
 ZMK_DISPLAY_WIDGET_LISTENER(conn_widget, struct conn_state,
-                            connection_status_update_cb, battery_status_get_state)
+                            connection_status_update_cb, conn_get_state)
 
 #if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
 ZMK_SUBSCRIPTION(widget_conn_status, zmk_usb_conn_state_changed);
