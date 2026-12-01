@@ -51,31 +51,10 @@ static void draw_background(lv_obj_t *screen_obj) {
  * work auto-magically in C.
  */
 
-/* BATTERY WIDGET */
-
-static void battery_status_update_cb(struct battery_state new_battery_state) {
-    screen_widget->state.battery = new_battery_state;
-
-    /* The new battery state is passed separately like this so it can be received
-     * as a const pointer, but this raises the question of why it even needs to be
-     * part of screen_widget at all.
-     */
-    draw_battery(screen_widget->main_canvas, &screen_widget->state.battery);
-}
-
-/*
-ZMK_DISPLAY_WIDGET_LISTENER(battery_widget, struct battery_state,
-                            battery_status_update_cb, battery_status_get_state)
-
-ZMK_SUBSCRIPTION(battery_widget, zmk_battery_state_changed);
-*/
-
-/* CONNECTIONS WIDGET */
-
 static void connection_status_update_cb(struct conn_state new_conn_state) {
     screen_widget->state.connections = new_conn_state;
 
-    draw_connections(screen_widget->main_canvas, &screen_widget->state.connections);
+    draw_connections(screen_widget->conn_image, &screen_widget->state.connections);
 }
 
 ZMK_DISPLAY_WIDGET_LISTENER(conn_widget, struct conn_state,
@@ -96,18 +75,14 @@ int zmk_screen_widget_init(struct zmk_screen_widget *widget, lv_obj_t *screen) {
     lv_obj_set_size(screen_widget->screen_obj, PANEL_WIDTH, PANEL_HEIGHT);
 
     draw_background(screen_widget->screen_obj);
-
-    /*
-    lv_obj_t *main = lv_canvas_create(screen_widget->screen_obj);
-    screen_widget->main_canvas = main;
-    lv_obj_align(main, LV_ALIGN_TOP_RIGHT, 0, 0);
-    lv_canvas_set_buffer(main, screen_widget->main_buffer, CANVAS_SIZE, CANVAS_SIZE, CANVAS_COLOR_FORMAT);
-    */
+    // Smile/frown is where we show connection status. Default to no connection, this will update nearly immediately.
+    screen_widget->conn_image = lv_image_create(screen_widget->screen_obj);
+    lv_image_set_src(screen_widget->conn_image, &frown);
+    lv_obj_align(screen_widget->conn_image, LV_ALIGN_RIGHT_MID, 0, 0); // Offset will need to change.
 
     /* These _init functions defined by the ZMK_DISPLAY_WIDGET_LISTENER macro.
      * We need to call them, but we don't need to care about them.
      */
-    //battery_widget_init();
     conn_widget_init();
 
     return 0;
